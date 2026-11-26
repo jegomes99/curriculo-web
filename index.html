@@ -3,100 +3,169 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfólio profissional de Jefferson Gomes da Silva, estudante de ADS com experiência em design gráfico e interesse em desenvolvimento web.">
-    <title>Jefferson Gomes da Silva | Portfólio profissional</title>
+    <meta name="description" content="Jefferson Gomes da Silva: estudante de Análise e Desenvolvimento de Sistemas, desenvolvedor front-end em formação e designer com mais de 7 anos de experiência.">
+    <meta name="theme-color" content="#f6f5f1">
+    <title>Jefferson Gomes | Front-end & UI/UX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="main.js" defer></script>
 </head>
 <body>
     <a class="pular" href="#principal">Pular para o conteúdo</a>
-    <header class="topo" id="inicio">
+
+    <header class="topo">
         <div class="container barra">
-            <a class="marca" href="#inicio" aria-label="Jefferson Gomes, início">
+            <a class="marca" href="#inicio" aria-label="Jefferson Gomes, voltar ao início">
                 <span class="monograma" aria-hidden="true">JG</span>
-                <span>Jefferson Gomes</span>
+                <span class="marca-nome">Jefferson Gomes</span>
             </a>
-            <nav class="menu" aria-label="Navegação principal">
+
+            <nav class="menu" id="menu" aria-label="Navegação principal">
                 <a href="#sobre">Sobre</a>
-                <a href="#trajetoria">Experiência</a>
-                <a href="#estudos">Formação</a>
-                <a class="menu-contato" href="#contato">Contato <span aria-hidden="true">↗</span></a>
+                <a href="#projetos">Projetos</a>
+                <a href="#experiencia">Experiência</a>
+                <a href="#competencias">Competências</a>
+                <a href="#formacao">Formação</a>
+                <a class="menu-contato" href="#contato">Contato</a>
             </nav>
+
+            <div class="barra-acoes">
+                <button class="icone-botao" id="tema" type="button" aria-label="Alternar tema claro ou escuro"></button>
+                <button class="icone-botao menu-botao" id="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"></button>
+            </div>
         </div>
     </header>
 
     <main id="principal">
-        <section class="container hero" aria-labelledby="nome">
+        <!-- Apresentação -->
+        <section class="container hero" id="inicio" aria-labelledby="nome">
             <div class="hero-texto">
-                <p class="selo"><span aria-hidden="true"></span> Em busca de estágio em tecnologia</p>
+                <p class="status"><span class="ponto" aria-hidden="true"></span> Disponível para estágio em tecnologia</p>
                 <h1 id="nome"></h1>
                 <p class="titulo" id="titulo"></p>
-                <p class="cidade" id="cidade"></p>
+                <p class="lead" id="lead"></p>
+
+                <ul class="hero-meta" id="hero-meta"></ul>
+
                 <div class="acoes">
-                    <a class="botao primario" href="#contato">Entre em contato <span aria-hidden="true">↗</span></a>
-                    <a class="botao secundario" href="#trajetoria">Ver experiência <span aria-hidden="true">↓</span></a>
+                    <a class="botao primario" href="#contato">Entrar em contato</a>
+                    <button class="botao secundario" id="imprimir" type="button"></button>
                 </div>
+                <div class="redes" id="redes"></div>
             </div>
+
             <figure class="retrato" id="retrato" hidden>
-                <img id="foto" alt="Retrato de Jefferson Gomes da Silva" width="316" height="365">
-                <figcaption><span>01 / PERFIL</span><span>DESIGN + TECNOLOGIA</span></figcaption>
+                <img id="foto" alt="" width="900" height="1200">
+                <figcaption>
+                    <span id="retrato-legenda"></span>
+                    <span class="retrato-tag">Design + Código</span>
+                </figcaption>
             </figure>
         </section>
 
-        <section class="faixa" id="sobre" aria-labelledby="sobre-titulo">
+        <!-- Sobre -->
+        <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
             <div class="container sobre-grade">
                 <div>
-                    <p class="secao-rotulo"><span aria-hidden="true">01 /</span> Sobre mim</p>
+                    <p class="rotulo">01 — Sobre</p>
                     <h2 id="sobre-titulo">Do design ao desenvolvimento web</h2>
-                    <p class="texto-secao" id="resumo"></p>
+                    <div class="texto" id="resumo"></div>
                 </div>
-                <div class="painel habilidades">
-                    <h3>Competências e ferramentas</h3>
-                    <ul class="competencias" id="habilidades"></ul>
-                </div>
+                <aside class="cartao diferencial">
+                    <p class="rotulo">Meu diferencial</p>
+                    <p class="citacao" id="diferencial"></p>
+                    <h3>Áreas de interesse</h3>
+                    <ul class="etiquetas" id="interesses"></ul>
+                </aside>
             </div>
         </section>
 
-        <section class="container secao" id="trajetoria" aria-labelledby="trajetoria-titulo">
-            <p class="secao-rotulo"><span aria-hidden="true">02 /</span> Trajetória</p>
-            <h2 id="trajetoria-titulo">Experiência profissional</h2>
-            <ul class="registros experiencia" id="experiencia"></ul>
+        <!-- Projetos -->
+        <section class="secao faixa" id="projetos" aria-labelledby="projetos-titulo">
+            <div class="container">
+                <div class="secao-topo">
+                    <p class="rotulo">02 — Projetos</p>
+                    <h2 id="projetos-titulo">Projetos no GitHub</h2>
+                    <p class="secao-sub">Projetos próprios e acadêmicos, todos publicados e com o código aberto.</p>
+                </div>
+                <ul class="projetos" id="lista-projetos"></ul>
+                <a class="botao secundario todos-projetos" id="todos-projetos" target="_blank" rel="noopener" hidden></a>
+            </div>
         </section>
 
-        <section class="faixa" id="estudos" aria-labelledby="estudos-titulo">
-            <div class="container secao">
-                <p class="secao-rotulo"><span aria-hidden="true">03 /</span> Estudos</p>
-                <h2 id="estudos-titulo">Formação acadêmica</h2>
-                <div class="formacao-grade">
-                    <ul class="registros painel" id="formacao"></ul>
-                    <div class="painel complementares">
-                        <div>
-                            <h3>Cursos complementares</h3>
-                            <ul class="registros compactos" id="cursos"></ul>
-                        </div>
-                        <div>
-                            <h3>Idiomas</h3>
-                            <ul class="registros compactos" id="idiomas"></ul>
-                        </div>
+        <!-- Experiência -->
+        <section class="secao" id="experiencia" aria-labelledby="experiencia-titulo">
+            <div class="container">
+                <div class="secao-topo">
+                    <p class="rotulo">03 — Trajetória</p>
+                    <h2 id="experiencia-titulo">Experiência profissional</h2>
+                </div>
+                <ol class="linha-tempo" id="lista-experiencia"></ol>
+            </div>
+        </section>
+
+        <!-- Competências -->
+        <section class="secao faixa" id="competencias" aria-labelledby="competencias-titulo">
+            <div class="container">
+                <div class="secao-topo">
+                    <p class="rotulo">04 — Competências</p>
+                    <h2 id="competencias-titulo">O que eu trago para o time</h2>
+                </div>
+                <div class="competencias-grade">
+                    <div class="cartao">
+                        <h3>Técnicas</h3>
+                        <ul class="etiquetas" id="tecnicas"></ul>
+                    </div>
+                    <div class="cartao">
+                        <h3>Ferramentas</h3>
+                        <ul class="etiquetas" id="ferramentas"></ul>
+                        <h3 class="espaco">Comportamentais</h3>
+                        <ul class="etiquetas" id="comportamentais"></ul>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="container secao" id="contato" aria-labelledby="contato-titulo">
-            <div class="convite">
-                <p class="secao-rotulo"><span aria-hidden="true">04 /</span> Contato</p>
-                <h2 id="contato-titulo">Vamos conversar?</h2>
-                <p class="texto-secao" id="objetivo"></p>
-                <p class="disponibilidade" id="disponibilidade"></p>
-                <nav class="acoes" id="contatos" aria-label="Canais de contato"></nav>
+        <!-- Formação -->
+        <section class="secao" id="formacao" aria-labelledby="formacao-titulo">
+            <div class="container">
+                <div class="secao-topo">
+                    <p class="rotulo">05 — Estudos</p>
+                    <h2 id="formacao-titulo">Formação</h2>
+                </div>
+                <div class="formacao-grade">
+                    <div class="cartao destaque" id="graduacao"></div>
+                    <div class="cartao">
+                        <h3>Cursos complementares</h3>
+                        <ul class="compacta" id="cursos"></ul>
+                        <h3 class="espaco">Idiomas</h3>
+                        <ul class="compacta" id="idiomas"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section class="secao" id="contato" aria-labelledby="contato-titulo">
+            <div class="container">
+                <div class="convite">
+                    <div>
+                        <p class="rotulo">06 — Contato</p>
+                        <h2 id="contato-titulo">Vamos conversar?</h2>
+                        <p class="texto-convite" id="objetivo"></p>
+                        <p class="disponibilidade" id="disponibilidade"></p>
+                    </div>
+                    <ul class="contatos" id="contatos" aria-label="Canais de contato"></ul>
+                </div>
             </div>
         </section>
     </main>
 
     <footer class="container rodape">
-        <span>Jefferson Gomes <span class="rodape-divisor" aria-hidden="true">/</span> Portfólio profissional</span>
-        <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
+        <span>© <span id="ano"></span> Jefferson Gomes da Silva</span>
+        <a href="#inicio">Voltar ao início ↑</a>
     </footer>
 </body>
 </html>
